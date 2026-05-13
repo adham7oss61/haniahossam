@@ -39,10 +39,10 @@ const portfolioJsonLd = {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="public-site">
       <SiteNav />
       <CustomCursor />
-      <main className="pt-36">{children}</main>
+      <main className="pt-28 lg:pt-36">{children}</main>
       <SiteFooter />
       <script
         type="application/ld+json"
@@ -51,6 +51,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           __html: JSON.stringify([personJsonLd, websiteJsonLd, portfolioJsonLd]),
         }}
       />
-    </>
+    </div>
   );
 }

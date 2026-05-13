@@ -354,6 +354,14 @@ textarea:focus-visible {
   }
 }
 
+/* Hide native cursor on public site desktop — custom cursor takes over */
+@media (pointer: fine) and (min-width: 1024px) {
+  .public-site,
+  .public-site * {
+    cursor: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
