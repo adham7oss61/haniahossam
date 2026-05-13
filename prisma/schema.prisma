@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AdminRole {
+  ADMIN
+  EDITOR
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  WON
+  LOST
+  ARCHIVED
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         AdminRole @default(ADMIN)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Project {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  category        String
+  brand           String
+  role            String
+  description     String
+  longDescription String?
+  tags            String[] @default([])
+  labels          String[] @default([])
+  imageUrl        String?
+  galleryImages   String[] @default([])
+  altText         String?
+  mockupType      String   @default("phone")
+  featured        Boolean  @default(false)
+  sortOrder       Int      @default(0)
+  published       Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Client {
+  id         String   @id @default(cuid())
+  name       String   @unique
+  logoUrl    String?
+  websiteUrl String?
+  sortOrder  Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Reel {
+  id           String   @id @default(cuid())
+  title        String   @unique
+  category     String
+  description  String
+  labels       String[] @default([])
+  thumbnailUrl String?
+  videoUrl     String?
+  sortOrder    Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Lead {
+  id          String     @id @default(cuid())
+  name        String
+  email       String
+  company     String?
+  projectType String
+  budgetRange String?
+  timeline    String?
+  message     String
+  status      LeadStatus @default(NEW)
+  source      String     @default("website")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  alt       String
+  type      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

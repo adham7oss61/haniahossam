@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #f6e8d1;
+  --pink: #f48ab8;
+  --orange: #f46a35;
+  --green: #7fa35a;
+  --blue: #087cc4;
+  --yellow: #f5c431;
+  --mint: #63d7b0;
+  --black: #161616;
+  --purple: #bda7ff;
+  --white: #ffffff;
+  --background: var(--cream);
+  --foreground: var(--black);
 }
 
 @theme inline {
@@ -12,15 +22,343 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(244, 138, 184, 0.35) 0 8rem, transparent 8.2rem),
+    radial-gradient(circle at 90% 7%, rgba(99, 215, 176, 0.4) 0 7rem, transparent 7.2rem),
+    var(--cream);
+  color: var(--black);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.font-display {
+  font-family: var(--font-geist-sans), Arial Black, Impact, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.focus-ring {
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+}
+
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.border-3 {
+  border-width: 3px;
+}
+
+.clay-card {
+  border: 3px solid var(--black);
+  border-radius: 1.8rem;
+  box-shadow:
+    0 10px 0 var(--black),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -9px 16px rgba(0, 0, 0, 0.08);
+}
+
+.squishy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 3px solid var(--black);
+  border-radius: 999px;
+  padding: 0.85rem 1.15rem;
+  color: var(--black);
+  font-size: 0.92rem;
+  font-weight: 950;
+  text-transform: uppercase;
+  box-shadow:
+    0 7px 0 var(--black),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.squishy-button:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow:
+    0 9px 0 var(--black),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.squishy-button:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 3px 0 var(--black),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.form-field {
+  width: 100%;
+  border: 2px solid var(--black);
+  border-radius: 1rem;
+  background: var(--cream);
+  padding: 0.9rem 1rem;
+  color: var(--black);
+  font-weight: 750;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6);
+}
+
+.section-title {
+  font-family: var(--font-geist-sans), Arial Black, Impact, system-ui, sans-serif;
+  font-size: 3rem;
+  line-height: 0.95;
+  font-weight: 950;
+  letter-spacing: 0;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 4.8rem;
+  }
+}
+
+.stat-pill {
+  display: grid;
+  gap: 0.35rem;
+  border: 2px solid var(--black);
+  border-radius: 1.1rem;
+  background: var(--white);
+  padding: 0.85rem;
+  box-shadow: 0 4px 0 var(--black);
+}
+
+.stat-pill span {
+  font-size: 0.72rem;
+  font-weight: 950;
+  text-transform: uppercase;
+  color: rgba(22, 22, 22, 0.62);
+}
+
+.stat-pill strong {
+  font-weight: 950;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 150ms ease;
+}
+
+.footer-link:hover {
+  color: var(--yellow);
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee div {
+  min-width: max-content;
+  animation: marquee 24s linear infinite;
+  font-family: var(--font-geist-sans), Arial Black, Impact, system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 950;
+  letter-spacing: 0;
+}
+
+.groovy-panel {
+  background:
+    radial-gradient(circle at 15% 20%, var(--yellow) 0 8%, transparent 8.4%),
+    radial-gradient(circle at 82% 22%, var(--mint) 0 10%, transparent 10.4%),
+    repeating-radial-gradient(
+      ellipse at 50% 50%,
+      var(--cream) 0 1.4rem,
+      var(--pink) 1.45rem 2.2rem,
+      var(--orange) 2.25rem 3rem,
+      var(--green) 3.05rem 3.8rem,
+      var(--yellow) 3.85rem 4.65rem
+    );
+  box-shadow:
+    12px 14px 0 var(--black),
+    inset 0 3px 0 rgba(255, 255, 255, 0.45);
+}
+
+.sticker-star {
+  width: 8rem;
+  height: 8rem;
+  clip-path: polygon(
+    50% 0%,
+    62% 32%,
+    98% 35%,
+    70% 57%,
+    79% 91%,
+    50% 72%,
+    21% 91%,
+    30% 57%,
+    2% 35%,
+    38% 32%
+  );
+  border: 4px solid var(--black);
+  filter: drop-shadow(7px 7px 0 var(--black));
+}
+
+.sticker-heart {
+  width: 6rem;
+  height: 6rem;
+  transform: rotate(-12deg);
+  border: 3px solid var(--black);
+  border-radius: 60% 60% 18% 18%;
+  clip-path: path("M48 86 C20 60 4 44 4 24 C4 9 18 0 32 8 C40 12 44 18 48 24 C52 18 56 12 64 8 C78 0 92 9 92 24 C92 44 76 60 48 86 Z");
+  filter: drop-shadow(6px 7px 0 var(--black));
+}
+
+.sticker-flower {
+  width: 6.5rem;
+  height: 6.5rem;
+  background:
+    radial-gradient(circle, var(--yellow) 0 24%, transparent 25%),
+    radial-gradient(circle at 50% 0%, var(--white) 0 26%, transparent 27%),
+    radial-gradient(circle at 100% 50%, var(--white) 0 26%, transparent 27%),
+    radial-gradient(circle at 50% 100%, var(--white) 0 26%, transparent 27%),
+    radial-gradient(circle at 0% 50%, var(--white) 0 26%, transparent 27%);
+  filter: drop-shadow(4px 5px 0 var(--black));
+}
+
+.sticker-spark {
+  width: 4rem;
+  height: 4rem;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  border: 3px solid var(--black);
+  filter: drop-shadow(5px 5px 0 var(--black));
+}
+
+.sticker-arrow {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  transform: rotate(22deg);
+  border: 3px solid var(--black);
+  border-radius: 1.4rem;
+  background: var(--orange);
+  box-shadow: 7px 7px 0 var(--black);
+}
+
+/* Groovy wavy hero background — inspired by image 1's horizontal wave palette */
+.groovy-wave-bg {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 2.2rem,
+      rgba(244, 138, 184, 0.18) 2.2rem,
+      rgba(244, 138, 184, 0.18) 4.4rem,
+      transparent 4.4rem,
+      transparent 6.6rem,
+      rgba(244, 106, 53, 0.12) 6.6rem,
+      rgba(244, 106, 53, 0.12) 8.8rem,
+      transparent 8.8rem,
+      transparent 11rem,
+      rgba(127, 163, 90, 0.12) 11rem,
+      rgba(127, 163, 90, 0.12) 13.2rem
+    );
+  background-size: 100% 15.4rem;
+}
+
+/* Wavy SVG divider strip between sections */
+.wave-strip {
+  position: relative;
+  height: 3.5rem;
+  overflow: hidden;
+  border-top: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+}
+
+.wave-strip svg {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 100%;
+  animation: wave-scroll 16s linear infinite;
+}
+
+@keyframes wave-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Section label pill — groovy badge above section titles */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2.5px solid var(--black);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 var(--black);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .clay-card {
+    border-radius: 1.35rem;
+    box-shadow:
+      0 7px 0 var(--black),
+      inset 0 2px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -7px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+  }
 }

@@ -1,0 +1,16 @@
+{
+  "name": "Hania Hossam Portfolio",
+  "short_name": "Hania Hossam",
+  "description": "Groovy claymorphism portfolio for Hania Hossam, content strategist and creative content creator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6E8D1",
+  "theme_color": "#F48AB8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
