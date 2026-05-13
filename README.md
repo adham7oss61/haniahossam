@@ -13,15 +13,7 @@ Full-stack groovy claymorphism portfolio and admin CMS for Hania Hossam, a conte
 - Zod, React Hook Form
 - HTTP-only JWT admin session cookies
 
-## CMS Login
 
-| Field    | Value                          |
-|----------|--------------------------------|
-| URL      | http://localhost:3000/admin/login |
-| Email    | admin@haniahossam.local        |
-| Password | ChangeMe123!                   |
-
-**Production warning:** Change `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `AUTH_SECRET` before public deployment.
 
 ## Local Setup
 
