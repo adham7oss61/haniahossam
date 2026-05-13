@@ -24,13 +24,15 @@ export async function PUT(request: Request) {
   try {
     const payload = settingsSchema.parse(await request.json());
     await Promise.all(
-      Object.entries(payload).map(([key, value]) =>
-        db.prisma.siteSetting.upsert({
+      Object.entries(payload).map(([key, value]) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const jsonValue = value as any;
+        return db.prisma.siteSetting.upsert({
           where: { key },
-          update: { value },
-          create: { key, value },
-        }),
-      ),
+          update: { value: jsonValue },
+          create: { key, value: jsonValue },
+        });
+      }),
     );
 
     return NextResponse.json({ settings: payload });

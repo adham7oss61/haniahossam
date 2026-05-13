@@ -17,7 +17,7 @@ export default function ServicesPage() {
       <div className="mx-auto max-w-7xl">
         <div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr]">
           <div>
-            <h1 className="font-display text-6xl font-black leading-none sm:text-7xl lg:text-8xl">
+            <h1 className="font-display text-5xl font-black leading-[.95] sm:text-6xl lg:text-7xl">
               Services
             </h1>
             <p className="mt-5 text-xl font-black leading-8">

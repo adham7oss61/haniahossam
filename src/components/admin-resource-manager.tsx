@@ -2,8 +2,10 @@
 
 import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ImageUploadField } from "@/components/admin-image-upload";
+import { MediaUploadField } from "@/components/admin-media-upload";
 
-type FieldType = "text" | "textarea" | "number" | "checkbox" | "list";
+type FieldType = "text" | "textarea" | "number" | "checkbox" | "list" | "image" | "media";
 
 type FieldDef = {
   key: string;
@@ -190,6 +192,31 @@ function AdminField({
   onChange: (value: string | number | boolean) => void;
 }) {
   const type = field.type || "text";
+
+  if (type === "image") {
+    return (
+      <div className="grid gap-2 md:col-span-2">
+        <ImageUploadField
+          label={field.label}
+          value={String(value)}
+          onChange={(url) => onChange(url)}
+        />
+      </div>
+    );
+  }
+
+  if (type === "media") {
+    return (
+      <div className="grid gap-2 md:col-span-2">
+        <MediaUploadField
+          label={field.label}
+          value={String(value)}
+          onChange={(url) => onChange(url)}
+          accept="both"
+        />
+      </div>
+    );
+  }
 
   if (type === "checkbox") {
     return (

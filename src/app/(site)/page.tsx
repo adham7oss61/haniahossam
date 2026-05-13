@@ -16,11 +16,7 @@ import {
   SectionEyebrow,
   StrengthBadgeCloud,
 } from "@/components/visuals";
-import {
-  projects as fallbackProjects,
-  reels as fallbackReels,
-  strengths,
-} from "@/lib/fallback-data";
+import { projects as fallbackProjects, reels as fallbackReels, settings as fallbackSettings } from "@/lib/fallback-data";
 import {
   getPublicClients,
   getPublicProjects,
@@ -31,17 +27,7 @@ import { moodboardVisuals } from "@/lib/portfolio-assets";
 
 type ProjectItem = (typeof fallbackProjects)[number];
 type ReelItem = (typeof fallbackReels)[number];
-
-const heroBadges = [
-  "Content Creation",
-  "Reels",
-  "Campaigns",
-  "Strategy",
-  "Moodboards",
-  "AI Visuals",
-  "Layouts",
-  "Coverage",
-];
+type Settings = typeof fallbackSettings;
 
 const directory = [
   ["Content Creation", "#content-creation", "bg-[var(--pink)]"],
@@ -54,6 +40,15 @@ const directory = [
 
 function byCategory(projects: ProjectItem[], categories: string[]) {
   return projects.filter((project) => categories.includes(project.category));
+}
+
+function getSetting<K extends keyof Settings>(s: unknown, key: K): Settings[K] {
+  const obj = s as Partial<Settings>;
+  const val = obj[key];
+  // only use DB value if it's a non-empty array or non-empty string
+  if (Array.isArray(val) && val.length > 0) return val as Settings[K];
+  if (typeof val === "string" && val.trim() !== "") return val as Settings[K];
+  return fallbackSettings[key];
 }
 
 export default async function Home() {
@@ -83,7 +78,7 @@ export default async function Home() {
             <p className="mb-4 w-fit rounded-full border-2 border-black bg-[var(--yellow)] px-4 py-2 text-sm font-black uppercase shadow-[0_4px_0_#161616]">
               Alexandria-based creative content
             </p>
-            <h1 className="max-w-5xl font-display text-6xl font-black leading-[.84] text-black sm:text-7xl lg:text-8xl xl:text-[7.8rem]">
+            <h1 className="max-w-5xl font-display text-5xl font-black leading-[.92] text-black sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
               {settings.heroHeadline}
             </h1>
             <p className="mt-6 max-w-3xl text-2xl font-black leading-tight">
@@ -103,7 +98,7 @@ export default async function Home() {
               </Link>
             </div>
             <div className="mt-7">
-              <BadgeCloud items={heroBadges} />
+              <BadgeCloud items={getSetting(settings, "heroBadges")} />
             </div>
           </div>
 
@@ -139,7 +134,7 @@ export default async function Home() {
               <GroovyArrow />
             </div>
           </div>
-          <CreatorStatsCard />
+          <CreatorStatsCard stats={getSetting(settings, "creatorStats")} />
         </div>
       </AnimatedSection>
 
@@ -158,13 +153,7 @@ export default async function Home() {
               From my manager&apos;s eyes
             </p>
             <blockquote className="clay-card mt-6 bg-white p-6 text-lg font-semibold leading-8 text-black">
-              &quot;Hania has shown significant professional development over the
-              past year, particularly in acquiring new technical skills. She has
-              become the team&apos;s benchmark for visual presentation layouts,
-              consistently delivering high quality work in this area. Her
-              strengths in creative thinking and art direction are evident, and
-              she has a sharp eye for identifying emerging trends, especially
-              within Reels and short-form video content.&quot;
+              &ldquo;{getSetting(settings, "managerQuote")}&rdquo;
             </blockquote>
           </div>
         </div>
@@ -175,7 +164,7 @@ export default async function Home() {
           <SectionEyebrow label="personality card" color="bg-[var(--pink)]" />
           <h2 className="section-title">How I Show Up</h2>
           <div className="mt-8">
-            <HowIShowUpCards />
+            <HowIShowUpCards cards={getSetting(settings, "howIShowUpCards")} />
           </div>
         </div>
       </AnimatedSection>
@@ -287,7 +276,7 @@ export default async function Home() {
             What Hania brings to every brief, brand, and team.
           </p>
           <div className="mt-8">
-            <StrengthBadgeCloud strengths={strengths} />
+            <StrengthBadgeCloud strengths={getSetting(settings, "editableStrengths")} />
           </div>
         </div>
       </AnimatedSection>
@@ -300,7 +289,7 @@ export default async function Home() {
             <p className="section-eyebrow mb-5 bg-[var(--yellow)] text-black">
               AND, more coming soon ✦
             </p>
-            <h2 className="font-display text-5xl font-black leading-none sm:text-6xl lg:text-7xl">
+            <h2 className="font-display text-4xl font-black leading-[.95] sm:text-5xl lg:text-6xl">
               Want content that feels alive?
             </h2>
             <p className="mt-5 max-w-3xl text-xl font-bold leading-8">

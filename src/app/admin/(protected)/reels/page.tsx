@@ -6,8 +6,8 @@ const fields = [
   { key: "category", label: "Category" },
   { key: "description", label: "Description", type: "textarea" as const },
   { key: "labels", label: "Labels comma-separated", type: "list" as const },
-  { key: "thumbnailUrl", label: "Thumbnail URL" },
-  { key: "videoUrl", label: "Video URL" },
+  { key: "thumbnailUrl", label: "Thumbnail image", type: "image" as const },
+  { key: "videoUrl", label: "Video / Reel file", type: "media" as const },
   { key: "sortOrder", label: "Sort order", type: "number" as const },
   { key: "published", label: "Published", type: "checkbox" as const },
 ];

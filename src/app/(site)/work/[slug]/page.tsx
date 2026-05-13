@@ -51,7 +51,7 @@ export default async function WorkDetailPage({
             <p className="w-fit rounded-full border-2 border-black bg-white px-4 py-2 text-sm font-black uppercase">
               {project.category}
             </p>
-            <h1 className="mt-5 font-display text-6xl font-black leading-none sm:text-7xl lg:text-8xl">
+            <h1 className="mt-5 font-display text-5xl font-black leading-[.95] sm:text-6xl lg:text-7xl">
               {project.title}
             </h1>
             <p className="mt-5 text-xl font-black leading-8">{project.role}</p>

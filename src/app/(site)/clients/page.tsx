@@ -15,7 +15,7 @@ export default async function ClientsPage() {
   return (
     <AnimatedSection className="bg-[var(--orange)] px-5 pb-16">
       <div className="mx-auto max-w-7xl">
-        <h1 className="font-display text-6xl font-black leading-none text-white sm:text-7xl lg:text-8xl">
+        <h1 className="font-display text-5xl font-black leading-[.95] text-white sm:text-6xl lg:text-7xl">
           Clients
         </h1>
         <p className="mt-5 max-w-3xl text-xl font-black leading-8">

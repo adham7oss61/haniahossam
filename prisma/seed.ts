@@ -140,10 +140,12 @@ async function main() {
   };
 
   for (const [key, value] of Object.entries(contentSettings)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const jsonValue = value as any;
     await prisma.siteSetting.upsert({
       where: { key },
-      update: { value },
-      create: { key, value },
+      update: { value: jsonValue },
+      create: { key, value: jsonValue },
     });
   }
 }

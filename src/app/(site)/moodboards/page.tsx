@@ -16,7 +16,7 @@ export default function MoodboardsPage() {
     <AnimatedSection className="bg-[var(--orange)] px-5 pb-16">
       <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[.8fr_1.2fr]">
         <div>
-          <h1 className="font-display text-6xl font-black leading-none text-white sm:text-7xl lg:text-8xl">
+          <h1 className="font-display text-5xl font-black leading-[.95] text-white sm:text-6xl lg:text-7xl">
             Moodboards
           </h1>
           <p className="mt-5 text-xl font-black leading-8">

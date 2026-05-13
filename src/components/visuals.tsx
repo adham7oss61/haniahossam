@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -191,21 +192,23 @@ export function SourceReferenceFrame({
   );
 }
 
-export function CreatorStatsCard() {
-  const stats = [
-    ["Name", "Hania Hossam"],
-    ["Role", "Mid-Level Content Creator"],
-    ["Content Creation", "15+ Accounts"],
-    ["Active Hours", "12:00 PM"],
-    ["Time in Field", "3 Years"],
-    ["Target Rank", "Senior Content Creator"],
-  ];
+const DEFAULT_CREATOR_STATS = [
+  ["Name", "Hania Hossam"],
+  ["Role", "Mid-Level Content Creator"],
+  ["Content Creation", "15+ Accounts"],
+  ["Active Hours", "12:00 PM"],
+  ["Time in Field", "3 Years"],
+  ["Target Rank", "Senior Content Creator"],
+];
+
+export function CreatorStatsCard({ stats }: { stats?: string[][] }) {
+  const displayStats = stats?.length ? stats : DEFAULT_CREATOR_STATS;
 
   return (
     <div className="clay-card relative overflow-hidden bg-[var(--pink)] p-6">
       <PortfolioSticker kind="spark" className="absolute right-5 top-5 bg-[var(--yellow)]" />
       <div className="grid gap-4 sm:grid-cols-2">
-        {stats.map(([label, value]) => (
+        {displayStats.map(([label, value]) => (
           <div key={label} className="stat-pill">
             <span>{label}</span>
             <strong>{value}</strong>
@@ -225,25 +228,21 @@ export function CreatorStatsCard() {
   );
 }
 
-export function HowIShowUpCards() {
-  const cards = [
-    ["What I Do", "Content creator at heart."],
-    [
-      "Known For",
-      "Clean visuals. Thoughtful styling. An eye for details that quietly stand out.",
-    ],
-    [
-      "How I Work",
-      "Generates ideas easily, executes with focus, thrives in collaboration, learns fast, and asks questions.",
-    ],
-    ["Growth Signals", "Bigger ownership. Faster learning curve. Stronger creative direction."],
-    ["Personality Patch", "All in, always."],
-  ];
+const DEFAULT_HOW_I_SHOW_UP = [
+  ["What I Do", "Content creator at heart."],
+  ["Known For", "Clean visuals. Thoughtful styling. An eye for details that quietly stand out."],
+  ["How I Work", "Generates ideas easily, executes with focus, thrives in collaboration, learns fast, and asks questions."],
+  ["Growth Signals", "Bigger ownership. Faster learning curve. Stronger creative direction."],
+  ["Personality Patch", "All in, always."],
+];
+
+export function HowIShowUpCards({ cards }: { cards?: string[][] }) {
+  const displayCards = cards?.length ? cards : DEFAULT_HOW_I_SHOW_UP;
 
   return (
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-      {cards.map(([title, copy], index) => (
-        <div key={title} className="clay-card bg-white p-5">
+      {displayCards.map(([title, copy], index) => (
+        <div key={`${title}-${index}`} className="clay-card bg-white p-5">
           <div className="mb-4 grid size-12 place-items-center rounded-full border-2 border-black bg-[var(--orange)] font-black">
             {index + 1}
           </div>
@@ -261,12 +260,14 @@ export function PhoneMockup({
   alt,
   tone = "pink",
   className,
+  children,
 }: {
   title: string;
   imageSrc?: string | null;
   alt?: string | null;
   tone?: "pink" | "blue" | "green" | "orange" | "yellow";
   className?: string;
+  children?: ReactNode;
 }) {
   const toneClass = {
     pink: "from-[var(--pink)] to-[var(--yellow)]",
@@ -303,6 +304,10 @@ export function PhoneMockup({
                 className="h-full w-full object-contain"
               />
             </div>
+          </div>
+        ) : children ? (
+          <div className="absolute inset-x-0 top-7 bottom-14 flex flex-col items-center justify-around overflow-hidden px-2">
+            {children}
           </div>
         ) : (
           <div className="absolute inset-x-3 top-7 grid gap-2">
@@ -355,16 +360,25 @@ export function LaptopMockup({
               />
             </div>
           ) : (
-            <div className="h-full bg-[radial-gradient(circle_at_20%_20%,#F48AB8_0_12%,transparent_13%),radial-gradient(circle_at_80%_65%,#63D7B0_0_16%,transparent_17%),linear-gradient(135deg,#F6E8D1,#BDA7FF)] p-5">
-              <div className="mb-4 h-5 w-24 rounded-full border-2 border-black bg-white" />
-              <p className="font-display text-4xl font-black uppercase leading-none text-black">
-                {title}
-              </p>
-              {subtitle ? (
-                <p className="mt-3 max-w-[14rem] text-xs font-black uppercase">
-                  {subtitle}
+            <div className="flex h-full flex-col justify-between bg-[radial-gradient(circle_at_20%_20%,#F48AB8_0_12%,transparent_13%),radial-gradient(circle_at_80%_65%,#63D7B0_0_16%,transparent_17%),linear-gradient(135deg,#F6E8D1,#BDA7FF)] p-5">
+              <div>
+                <div className="mb-3 h-4 w-20 rounded-full border-2 border-black bg-white/80" />
+                <p className="font-display text-3xl font-black uppercase leading-tight text-black">
+                  {title}
                 </p>
-              ) : null}
+                {subtitle ? (
+                  <p className="mt-2 text-xs font-black uppercase text-black/70">{subtitle}</p>
+                ) : null}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {[0,1,2,3].map((i) => (
+                  <div key={i} className="h-5 rounded-lg border-2 border-black/30 bg-white/60" />
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <div className="h-8 flex-1 rounded-xl border-2 border-black/30 bg-white/70" />
+                <div className="h-8 w-8 rounded-xl border-2 border-black/30 bg-[var(--orange)]/80" />
+              </div>
             </div>
           )}
         </div>
@@ -536,12 +550,15 @@ export function ProjectPreviewCard({
     labels: string[];
     imageUrl?: string | null;
     altText?: string | null;
+    mockupType?: string | null;
   };
   tone?: string;
 }) {
   const visual = project.imageUrl
     ? { src: project.imageUrl, alt: project.altText || `${project.title} preview` }
     : projectVisualMap[project.slug];
+
+  const isPortrait = project.mockupType === "phone";
 
   return (
     <article className={cn("clay-card overflow-hidden p-5", tone)}>
@@ -568,15 +585,44 @@ export function ProjectPreviewCard({
             src={visual.src}
             alt={visual.alt}
             label={project.brand}
+            variant={isPortrait ? "portrait" : "landscape"}
             className="bg-[var(--cream)]"
           />
         ) : (
-          <LaptopMockup title={project.brand} subtitle="campaign system" />
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[1.4rem] border-[3px] border-black bg-[var(--black)] p-5 shadow-[0_8px_0_rgba(0,0,0,.18)]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20"
+              style={{background:"radial-gradient(circle at 20% 30%,var(--pink) 0 18%,transparent 19%),radial-gradient(circle at 80% 70%,var(--mint) 0 22%,transparent 23%),radial-gradient(circle at 50% 50%,var(--yellow) 0 12%,transparent 13%)"}} />
+            <p className="relative w-fit rounded-full border-2 border-white/40 bg-white/10 px-3 py-1 text-xs font-black uppercase text-white">
+              {project.category}
+            </p>
+            <p
+              aria-hidden="true"
+              className="relative select-none py-4 font-display text-4xl font-black leading-none text-white/30"
+            >
+              {project.brand}
+            </p>
+            <div className="relative flex flex-col gap-2">
+              <BadgeCloud items={project.labels.slice(0, 4)} />
+            </div>
+          </div>
         )}
       </div>
     </article>
   );
 }
+
+const REEL_TONES = ["blue", "pink", "orange", "green", "yellow", "blue", "pink", "orange"] as const;
+
+const REEL_INNER_COLORS = [
+  { badge: "bg-[var(--yellow)] text-black", num: "bg-[var(--mint)]", pill: "bg-white/90" },
+  { badge: "bg-[var(--blue)] text-white", num: "bg-[var(--yellow)]", pill: "bg-white/90" },
+  { badge: "bg-[var(--mint)] text-black", num: "bg-[var(--pink)]", pill: "bg-white/90" },
+  { badge: "bg-[var(--yellow)] text-black", num: "bg-[var(--orange)]", pill: "bg-white/90" },
+  { badge: "bg-[var(--pink)] text-black", num: "bg-[var(--blue)]", pill: "bg-white/90" },
+  { badge: "bg-[var(--mint)] text-black", num: "bg-[var(--yellow)]", pill: "bg-white/90" },
+  { badge: "bg-[var(--orange)] text-black", num: "bg-[var(--mint)]", pill: "bg-white/90" },
+  { badge: "bg-[var(--yellow)] text-black", num: "bg-[var(--pink)]", pill: "bg-white/90" },
+] as const;
 
 export function ReelsCarousel({
   reels,
@@ -584,19 +630,48 @@ export function ReelsCarousel({
   reels: Array<{ id: string; title: string; labels: string[]; category: string }>;
 }) {
   return (
-    <div className="flex snap-x gap-5 overflow-x-auto pb-6">
-      {reels.map((reel, index) => (
-        <div key={reel.id} className="min-w-[16rem] snap-center">
-          <PhoneMockup
-            title={reel.title}
-            tone={index % 2 === 0 ? "blue" : "yellow"}
-            className="transition hover:-translate-y-2 hover:rotate-[-2deg]"
-          />
-          <div className="mt-5">
-            <BadgeCloud items={reel.labels.slice(0, 3)} />
+    <div className="flex snap-x gap-5 overflow-x-auto pb-6 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-black/10 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-black/40">
+      {reels.map((reel, index) => {
+        const tone = REEL_TONES[index % REEL_TONES.length];
+        const colors = REEL_INNER_COLORS[index % REEL_INNER_COLORS.length];
+        return (
+          <div key={reel.id} className="min-w-[10rem] snap-center">
+            <PhoneMockup
+              title={reel.title}
+              tone={tone}
+              className="transition hover:-translate-y-2 hover:rotate-[-2deg]"
+            >
+              {/* category badge */}
+              <div className={cn("mx-3 mb-2 rounded-xl border-2 border-black px-2 py-1 text-center text-[9px] font-black uppercase", colors.badge)}>
+                {reel.category}
+              </div>
+
+              {/* big number */}
+              <div className={cn("mx-auto mb-3 grid size-10 place-items-center rounded-full border-2 border-black text-base font-black", colors.num)}>
+                {index + 1}
+              </div>
+
+              {/* reel title */}
+              <p className="mx-3 text-center text-xs font-black leading-tight text-black">
+                {reel.title}
+              </p>
+
+              {/* label pills */}
+              <div className="mx-3 mt-3 flex flex-wrap justify-center gap-1">
+                {reel.labels.slice(0, 3).map((label) => (
+                  <span key={label} className={cn("rounded-full border border-black px-1.5 py-0.5 text-[7px] font-black uppercase", colors.pill)}>
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </PhoneMockup>
+
+            <div className="mt-4">
+              <BadgeCloud items={reel.labels.slice(3, 6)} />
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -729,7 +804,7 @@ export function SectionEyebrow({
   color = "bg-[var(--yellow)]",
 }: {
   label: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   color?: string;
 }) {
   return (

@@ -93,11 +93,14 @@ textarea:focus-visible {
   gap: 0.5rem;
   border: 3px solid var(--black);
   border-radius: 999px;
-  padding: 0.85rem 1.15rem;
+  /* min 44 × 44 px touch target */
+  min-height: 2.75rem;
+  padding: 0.7rem 1.25rem;
   color: var(--black);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 950;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
   box-shadow:
     0 7px 0 var(--black),
     inset 0 2px 0 rgba(255, 255, 255, 0.45);
@@ -133,15 +136,28 @@ textarea:focus-visible {
 
 .section-title {
   font-family: var(--font-geist-sans), Arial Black, Impact, system-ui, sans-serif;
-  font-size: 3rem;
-  line-height: 0.95;
+  font-size: 2.6rem;
+  line-height: 1.05;
   font-weight: 950;
   letter-spacing: 0;
 }
 
+@media (min-width: 480px) {
+  .section-title {
+    font-size: 3.2rem;
+  }
+}
+
 @media (min-width: 768px) {
   .section-title {
-    font-size: 4.8rem;
+    font-size: 4rem;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    font-size: 4.5rem;
   }
 }
 
@@ -356,9 +372,5 @@ textarea:focus-visible {
       0 7px 0 var(--black),
       inset 0 2px 0 rgba(255, 255, 255, 0.65),
       inset 0 -7px 14px rgba(0, 0, 0, 0.08);
-  }
-
-  .section-title {
-    font-size: 2.8rem;
   }
 }

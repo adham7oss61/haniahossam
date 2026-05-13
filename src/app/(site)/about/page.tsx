@@ -12,13 +12,25 @@ import {
 } from "@/components/visuals";
 import {
   CONTACT,
-  courses,
+  courses as fallbackCourses,
   education,
   experiences,
   passionPoints,
-  services,
-  skills,
+  services as fallbackServices,
+  settings as fallbackSettings,
+  skills as fallbackSkills,
 } from "@/lib/fallback-data";
+import { getSettings } from "@/lib/content";
+
+type Settings = typeof fallbackSettings;
+
+function getSetting<K extends keyof Settings>(s: unknown, key: K): Settings[K] {
+  const obj = s as Partial<Settings>;
+  const val = obj[key];
+  if (Array.isArray(val) && val.length > 0) return val as Settings[K];
+  if (typeof val === "string" && val.trim() !== "") return val as Settings[K];
+  return fallbackSettings[key];
+}
 
 export const metadata = {
   title: "About Hania Hossam | Content Strategist",
@@ -26,13 +38,14 @@ export const metadata = {
     "Meet Hania Hossam, a content strategist and creative content creator based in Alexandria, Egypt.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const settings = await getSettings();
   return (
     <>
       <AnimatedSection className="px-5 pb-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_.75fr]">
           <div>
-            <h1 className="font-display text-6xl font-black leading-none sm:text-7xl lg:text-8xl">
+            <h1 className="font-display text-5xl font-black leading-[.95] sm:text-6xl lg:text-7xl">
               Hello, I&apos;m Hania.
             </h1>
             <p className="mt-4 text-2xl font-black">{CONTACT.title}</p>
@@ -57,7 +70,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="mt-6">
-              <BadgeCloud items={[...passionPoints, ...skills.slice(0, 4)]} />
+              <BadgeCloud items={[...passionPoints, ...fallbackSkills.slice(0, 4)]} />
             </div>
           </div>
           <div className="clay-card bg-[var(--pink)] p-8">
@@ -89,10 +102,10 @@ export default function AboutPage() {
                 Real career stats and role details at a glance.
               </p>
             </div>
-            <CreatorStatsCard />
+            <CreatorStatsCard stats={getSetting(settings, "creatorStats")} />
           </div>
           <div className="mt-10">
-            <HowIShowUpCards />
+            <HowIShowUpCards cards={getSetting(settings, "howIShowUpCards")} />
           </div>
         </div>
       </AnimatedSection>
@@ -158,10 +171,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <h2 className="section-title">What I Can Help With</h2>
           <div className="mt-8">
-            <BadgeCloud items={services} />
+            <BadgeCloud items={getSetting(settings, "editableServices").length ? getSetting(settings, "editableServices") : fallbackServices} />
           </div>
           <div className="mt-8">
-            <StrengthBadgeCloud strengths={skills.slice(0, 10)} />
+            <StrengthBadgeCloud strengths={getSetting(settings, "editableSkills").length ? getSetting(settings, "editableSkills") : fallbackSkills.slice(0, 10)} />
           </div>
         </div>
       </AnimatedSection>
@@ -170,7 +183,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <h2 className="section-title">Courses & Creative Learning</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {courses.map((course) => (
+            {(getSetting(settings, "editableCourses").length ? getSetting(settings, "editableCourses") : fallbackCourses).map((course) => (
               <TiltCard key={course} className="clay-card bg-white p-5 font-black">
                 {course}
               </TiltCard>

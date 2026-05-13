@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const adminLinks = [
   { label: "Overview", href: "/admin" },
+  { label: "Visual Editor", href: "/admin/visual-editor" },
   { label: "Projects", href: "/admin/projects" },
   { label: "Clients", href: "/admin/clients" },
   { label: "Reels", href: "/admin/reels" },

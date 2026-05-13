@@ -56,7 +56,7 @@ export default async function WorkIndexPage() {
     <>
       <AnimatedSection className="bg-[var(--cream)] px-5 pb-10">
         <div className="mx-auto max-w-7xl">
-          <h1 className="font-display text-6xl font-black leading-none sm:text-7xl lg:text-8xl">
+          <h1 className="font-display text-5xl font-black leading-[.95] sm:text-6xl lg:text-7xl">
             Work
           </h1>
           <p className="mt-5 max-w-3xl text-xl font-black leading-8">
@@ -115,7 +115,7 @@ export default async function WorkIndexPage() {
 
       <AnimatedSection className="bg-[var(--blue)] px-5 py-20 text-white">
         <div className="mx-auto max-w-7xl text-center">
-          <h2 className="font-display text-5xl font-black leading-none sm:text-6xl">
+          <h2 className="font-display text-4xl font-black leading-[.95] sm:text-5xl lg:text-6xl">
             Want to work together?
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-xl font-bold leading-8">

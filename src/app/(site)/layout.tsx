@@ -42,7 +42,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <SiteNav />
       <CustomCursor />
-      <main className="pt-24">{children}</main>
+      <main className="pt-36">{children}</main>
       <SiteFooter />
       <script
         type="application/ld+json"
