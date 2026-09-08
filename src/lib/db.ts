@@ -18,7 +18,7 @@ export function getPrisma() {
 
   if (!globalForPrisma.prisma) {
     globalForPrisma.prisma = new PrismaClient({
-      adapter: new PrismaPg({ connectionString }),
+      adapter: new PrismaPg({ connectionString, max: 3, connectionTimeoutMillis: 10000 }),
     });
   }
 

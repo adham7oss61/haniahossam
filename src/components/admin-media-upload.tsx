@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ImagePlus, Loader2, Upload, X } from "lucide-react";
+import { uploadMedia } from "@/lib/upload";
 
 function isVideoUrl(url: string) {
   return /\.(mp4|mov|webm|ogg|avi)(\?.*)?$/i.test(url);
@@ -33,13 +34,8 @@ export function MediaUploadField({
   async function handleFile(file: File) {
     setUploading(true);
     setError("");
-    const form = new FormData();
-    form.append("file", file);
     try {
-      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
-      const body = await res.json();
-      if (!res.ok) throw new Error(body.error || "Upload failed.");
-      onChange(body.url);
+      onChange(await uploadMedia(file));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {

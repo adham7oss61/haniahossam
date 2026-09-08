@@ -3,6 +3,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { CONTACT, settings } from "@/lib/fallback-data";
 
+export const dynamic = "force-dynamic";
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",

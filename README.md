@@ -9,7 +9,8 @@ Full-stack groovy claymorphism portfolio and admin CMS for Hania Hossam, a conte
 - Tailwind CSS v4 with custom claymorphism CSS tokens
 - Framer Motion
 - Prisma 7
-- PostgreSQL / Neon-compatible `DATABASE_URL`
+- Supabase PostgreSQL via Prisma
+- Supabase Storage for persistent CMS uploads
 - Zod, React Hook Form
 - HTTP-only JWT admin session cookies
 
@@ -30,7 +31,11 @@ Copy `.env.example` to `.env`.
 
 | Variable              | Required | Description                                      |
 |-----------------------|----------|--------------------------------------------------|
-| `DATABASE_URL`        | Optional | Neon/PostgreSQL connection string. App runs in fallback mode if missing. |
+| `DATABASE_URL`        | Optional locally, required in production | Supabase transaction-pooler URL used by the app |
+| `DIRECT_URL`          | Required for schema changes | Supabase session-pooler URL used by Prisma CLI |
+| `SUPABASE_URL`        | Required for production uploads | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Required for production uploads | Server-only key used to create signed upload URLs |
+| `SUPABASE_STORAGE_BUCKET` | Optional | Public storage bucket. Default: `portfolio` |
 | `ADMIN_EMAIL`         | Optional | Admin login email. Default: `admin@haniahossam.local` |
 | `ADMIN_PASSWORD`      | Optional | Admin login password. Default: `ChangeMe123!` |
 | `AUTH_SECRET`         | Required for prod | Long random string for JWT signing |
@@ -50,14 +55,14 @@ When `DATABASE_URL` is missing or empty:
 - Public pages render fallback content from `src/lib/fallback-data.ts`
 - Images render from `public/images/`
 - Contact leads use an in-memory dev store (resets on server restart)
-- Admin fallback login works with `ADMIN_EMAIL` / `ADMIN_PASSWORD` env values (or defaults)
+- Admin fallback login works locally with `ADMIN_EMAIL` / `ADMIN_PASSWORD` env values (or defaults)
 - App does not crash
 
-## Database Setup (Neon PostgreSQL)
+## Database Setup (Supabase PostgreSQL)
 
-1. Create a Neon project at [neon.tech](https://neon.tech).
-2. Copy the connection string.
-3. Add it as `DATABASE_URL` in `.env`.
+1. Create a Supabase project at [supabase.com](https://supabase.com).
+2. Copy the transaction-pooler URL to `DATABASE_URL` and the session-pooler URL to `DIRECT_URL`.
+3. Add both values to `.env`.
 4. Run:
 
 ```bash
@@ -81,23 +86,27 @@ Opens Prisma Studio at `http://localhost:5555` for direct database inspection.
 
 | Variable              | Value                             |
 |-----------------------|-----------------------------------|
-| `DATABASE_URL`        | Neon connection string            |
+| `DATABASE_URL`        | Supabase transaction-pooler URL   |
+| `DIRECT_URL`          | Supabase session-pooler URL       |
+| `SUPABASE_URL`        | Supabase project URL              |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase server-only secret key |
+| `SUPABASE_STORAGE_BUCKET` | `portfolio`                    |
 | `ADMIN_EMAIL`         | Your production admin email       |
 | `ADMIN_PASSWORD`      | A strong production password      |
 | `AUTH_SECRET`         | A long random secret string       |
-| `NEXT_PUBLIC_SITE_URL`| https://yourdomain.com            |
+| `NEXT_PUBLIC_SITE_URL`| https://haniahossam.vercel.app    |
 | `CONTACT_TO_EMAIL`    | haniahossam2000@gmail.com         |
 
 4. Deploy. Vercel runs `npm install` (which triggers `postinstall: prisma generate`) and then `next build` automatically.
 5. After first deploy, run the seed once against production:
 
 ```bash
-DATABASE_URL=<your-neon-url> npm run db:seed
+DATABASE_URL=<your-supabase-url> npm run db:seed
 ```
 
-Or run it from Neon's query console, or from a local terminal with the production `DATABASE_URL`.
+Run it from a local terminal with the production database variables. Create the public `portfolio` storage bucket before using CMS uploads.
 
-**Deployment warning:** Without `DATABASE_URL`, the site renders fallback content but CMS edits and contact leads will not persist between requests.
+**Deployment warning:** Production requires `DATABASE_URL` and `AUTH_SECRET`; development can still use fallback content and local credentials without a database.
 
 ## Public Routes
 

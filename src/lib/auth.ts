@@ -14,6 +14,9 @@ type AdminSession = {
 };
 
 function getSecret() {
+  if (process.env.NODE_ENV === "production" && !process.env.AUTH_SECRET) {
+    throw new Error("AUTH_SECRET is required in production.");
+  }
   const secret =
     process.env.AUTH_SECRET ||
     process.env.ADMIN_PASSWORD ||
@@ -36,6 +39,7 @@ export async function validateAdminLogin(email: string, password: string) {
   const expectedPassword = process.env.ADMIN_PASSWORD || "ChangeMe123!";
 
   if (!prisma) {
+    if (process.env.NODE_ENV === "production") return null;
     return email === localAdmin.email && password === expectedPassword
       ? localAdmin
       : null;
@@ -44,6 +48,7 @@ export async function validateAdminLogin(email: string, password: string) {
   try {
     const user = await prisma.adminUser.findUnique({ where: { email } });
     if (!user) {
+      if (process.env.NODE_ENV === "production") return null;
       return email === localAdmin.email && password === expectedPassword
         ? localAdmin
         : null;
@@ -59,9 +64,8 @@ export async function validateAdminLogin(email: string, password: string) {
       role: user.role,
     };
   } catch (error) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("Admin login fell back to env credentials:", error);
-    }
+    if (process.env.NODE_ENV === "production") return null;
+    console.warn("Admin login fell back to env credentials:", error);
     return email === localAdmin.email && password === expectedPassword
       ? localAdmin
       : null;

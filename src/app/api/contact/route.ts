@@ -21,6 +21,9 @@ export async function POST(request: Request) {
 
   const prisma = getPrisma();
   if (!prisma) {
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json({ error: "Contact form is temporarily unavailable." }, { status: 503 });
+    }
     addDevLead({
       name: payload.name,
       email: payload.email,

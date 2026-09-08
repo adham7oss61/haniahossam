@@ -1,0 +1,7 @@
+qa-screenshots
+reference
+.claude
+dev-server*.log
+.env*
+AGENTS.md
+CLAUDE.md

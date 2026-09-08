@@ -2,10 +2,42 @@ import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 import { NextResponse } from "next/server";
 import { requireAdminOrJson } from "@/lib/api";
+import { createClient } from "@supabase/supabase-js";
+import { randomUUID } from "node:crypto";
 
 export async function POST(request: Request) {
   const auth = await requireAdminOrJson();
   if (auth.response) return auth.response;
+
+  const storageUrl = process.env.SUPABASE_URL;
+  const storageKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (request.headers.get("content-type")?.includes("application/json")) {
+    if (!storageUrl || !storageKey) {
+      return process.env.NODE_ENV === "production"
+        ? NextResponse.json({ error: "Storage is not configured." }, { status: 503 })
+        : NextResponse.json({ local: true });
+    }
+    const metadata = await request.json().catch(() => null);
+    const extensions: Record<string, string> = {
+      "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif",
+      "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "video/ogg": "ogg",
+    };
+    const ext = metadata && extensions[metadata.type];
+    if (!ext || !Number.isFinite(metadata.size) || metadata.size <= 0 ||
+        metadata.size > (metadata.type.startsWith("video/") ? 50 : 10) * 1024 * 1024) {
+      return NextResponse.json({ error: "Use a supported image up to 10 MB or video up to 50 MB." }, { status: 400 });
+    }
+    const storage = createClient(storageUrl, storageKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    }).storage.from(process.env.SUPABASE_STORAGE_BUCKET || "portfolio");
+    const path = `uploads/${randomUUID()}.${ext}`;
+    const { data, error } = await storage.createSignedUploadUrl(path);
+    if (error) return NextResponse.json({ error: "Could not prepare upload." }, { status: 502 });
+    return NextResponse.json({ signedUrl: data.signedUrl, url: storage.getPublicUrl(path).data.publicUrl });
+  }
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Use direct storage upload." }, { status: 400 });
+  }
 
   let formData: FormData;
   try {
